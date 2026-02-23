@@ -12,6 +12,10 @@
           "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
           Arial, sans-serif;
         background-color: aliceblue;
+        transition: background-color 0.3s ease;
+      }
+      body.dark-mode {
+        background-color: #121721;
       }
       .top {
         background: url(starter-code/assets/desktop/bg-pattern-header.svg);
@@ -36,6 +40,10 @@
         padding: 20px 26px;
         border-radius: 10px;
         height: 40px;
+        transition: background-color 0.3s ease;
+      }
+      body.dark-mode .top2 {
+        background-color: #19202d;
       }
       .btn {
         background-color: blue;
@@ -61,8 +69,46 @@
         height: 200px;
         padding: 20px;
         border-radius: 10px;
+        transition: background-color 0.3s ease;
+      }
+      body.dark-mode .card {
+        background-color: #19202d;
+      }
+      body.dark-mode .card b, body.dark-mode p {
+        color: white;
       }
       h1 {
+        color: white;
+      }
+      .mode {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .toggle-btn {
+        width: 40px;
+        height: 20px;
+        background-color: white;
+        border-radius: 20px;
+        border: none;
+        position: relative;
+        cursor: pointer;
+      }
+      .toggle-btn::before {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        background-color: blue;
+        border-radius: 50%;
+        top: 3px;
+        left: 3px;
+        transition: 0.3s;
+      }
+      body.dark-mode .toggle-btn::before {
+        left: 23px;
+      }
+      body.dark-mode .inp1, body.dark-mode .inp2 {
         color: white;
       }
     </style>
@@ -73,28 +119,16 @@
         <div class="top1">
           <h1>devjobs</h1>
           <div class="mode">
-            <img
-              src="starter-code/assets/desktop/icon-sun.svg"
-              alt=""
-              width="20px"
-            />
-            <button></button>
-            <img
-              src="starter-code/assets/desktop/icon-moon.svg"
-              alt=""
-              width="20px"
-            />
+            <img src="starter-code/assets/desktop/icon-sun.svg" alt="" width="20px" />
+            <button class="toggle-btn" id="theme-toggle"></button>
+            <img src="starter-code/assets/desktop/icon-moon.svg" alt="" width="20px" />
           </div>
         </div>
         <div class="top2">
           <input
             type="text"
             placeholder="Filter by title,companies,expertise..."
-            style="
-              border: none;
-              background-color: transparent;
-              position: relative;
-            "
+            style="border: none; background-color: transparent; position: relative;"
             class="inp1"
           /><img
             src="starter-code/assets/desktop/icon-search.svg"
@@ -118,18 +152,15 @@
           <button class="btn">Search</button>
         </div>
       </div>
-      <div class="main">
-        <!-- <div class="card">
-                <img src="starter-code/assets/logos/scoot.svg" alt="" width="34px" height="14px" style="border-radius: 10px; position: absolute; background-color: rgb(204, 133, 0); padding: 10px 2px; top: -20px;">
-                <p style="color: rgba(128, 128, 128, 0.879);">5h ago</p>
-                <b>Senior Software Engineer</b>
-                <p style="color: rgba(128, 128, 128, 0.879);">Scoot</p>
-                <p style="color: rgb(0, 0, 189);">UK</p>
-            </div> -->
-      </div>
+      <div class="main"></div>
     </div>
 
     <script>
+      const themeToggle = document.getElementById("theme-toggle");
+      themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+      });
+
       const inp1 = document.querySelector(".inp1");
       const inp2 = document.querySelector(".inp2");
       const btn = document.querySelector(".btn");
@@ -149,24 +180,23 @@
           const izdeu1 = inp1.value.toLowerCase().trim();
           const izdeu2 = inp2.value.toLowerCase().trim();
           const isFullTimeOnly = check.checked;
-          console.log(data);
           const contract = data[i].contract;
+          console.log(data);
 
-          const matchesSearch =
-            currentCard.includes(izdeu1) || currentPosition.includes(izdeu1);
+          const matchesSearch = currentCard.includes(izdeu1) || currentPosition.includes(izdeu1);
           const matchesLocation = currentLocation.includes(izdeu2);
           const matchesContract = !isFullTimeOnly || contract === "Full Time";
 
-          console.log(data[i].logo)
           if (matchesContract && matchesLocation && matchesSearch) {
             const card = document.createElement("div");
-            card.innerHTML = `<div class="card">
+            card.className = "card";
+            card.innerHTML = `
                 <img src="${data[i].logo}" alt="" width="34px" height="14px" style="border-radius: 10px; position: absolute; background-color: ${data[i].logoBackground}; padding: 10px 2px; top: -20px;">
                 <p style="color: rgba(128, 128, 128, 0.879);">${data[i].postedAt}</p>
                 <b>${data[i].position}</b>
                 <p style="color: rgba(128, 128, 128, 0.879);">${data[i].company}</p>
                 <p style="color: rgb(0, 0, 189);">${data[i].location}</p>
-            </div>`;
+            `;
             box.appendChild(card);
           }
         }
